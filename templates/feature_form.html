@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if editing %}Edit Feature{% else %}Add Feature{% endif %} - Smart Parking{% endblock %}
+{% block subtitle %}{% if editing %}Edit Parking Feature{% else %}Add Parking Feature{% endif %}{% endblock %}
+
+{% block content %}
+
+<section class="form-section">
+    <h2>{% if editing %}Edit Feature #{{ feature.pk }}{% else %}Add Parking Feature{% endif %}</h2>
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {% include '_form_fields.html' %}
+
+        <div class="form-buttons">
+            <button type="submit">{% if editing %}Save Changes{% else %}Add Feature{% endif %}</button>
+            <a class="button-reset" href="{% url 'feature_list' %}">Cancel</a>
+        </div>
+    </form>
+</section>
+
+{% endblock %}

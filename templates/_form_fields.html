@@ -1,0 +1,37 @@
+{% if form.non_field_errors %}
+    <div class="message error">{{ form.non_field_errors }}</div>
+{% endif %}
+
+{% for field in form %}
+    <div class="form-group" data-field="{{ field.name }}">
+
+        {% if field.name == 'vehicle_type' %}
+            <label>Vehicle Type:</label>
+            <div class="radio-group">
+                {% for radio in field %}
+                    <label>{{ radio.tag }} {{ radio.choice_label }}</label>
+                {% endfor %}
+            </div>
+        {% else %}
+            <label for="{{ field.id_for_label }}">
+                {% if field.name == 'slot' %}
+                    Select Parking Slot:
+                {% elif field.name == 'duration' %}
+                    Parking Duration:
+                {% else %}
+                    {{ field.label }}
+                {% endif %}
+            </label>
+            {{ field }}
+        {% endif %}
+
+        <span class="field-error">
+            {% for error in field.errors %}
+                {{ error }}
+            {% endfor %}
+        </span>
+
+        <span class="live-error" style="color: red; font-size: 13px;"></span>
+
+    </div>
+{% endfor %}

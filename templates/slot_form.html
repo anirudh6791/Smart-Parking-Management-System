@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if editing %}Edit Parking Slot{% else %}Add Parking Slot{% endif %} - Smart Parking{% endblock %}
+{% block subtitle %}{% if editing %}Edit Slot {{ slot.slot_id }}{% else %}Add New Parking Slot{% endif %}{% endblock %}
+
+{% block content %}
+
+<style>
+    input[type="checkbox"] {
+        width: auto;
+        margin-right: 6px;
+    }
+    .form-group ul {
+        list-style: none;
+        padding-left: 0;
+    }
+</style>
+
+<section class="form-section">
+    <h2>{% if editing %}Edit Slot {{ slot.slot_id }}{% else %}Add Parking Slot{% endif %}</h2>
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="message error">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        {% for field in form %}
+            <div class="form-group" data-field="{{ field.name }}">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                    <span class="field-error">
+                        {% for error in field.errors %}
+                            {{ error }}
+                        {% endfor %}
+                    </span>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        <div class="form-buttons">
+            <button type="submit">{% if editing %}Save Changes{% else %}Add Slot{% endif %}</button>
+            <a class="button-reset" href="{% url 'parking' %}">Cancel</a>
+        </div>
+    </form>
+</section>
+
+{% endblock %}

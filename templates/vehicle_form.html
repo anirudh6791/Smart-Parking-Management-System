@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if editing %}Edit Vehicle{% else %}Add Vehicle{% endif %} - Smart Parking{% endblock %}
+{% block subtitle %}{% if editing %}Edit Vehicle Details{% else %}Register a New Vehicle{% endif %}{% endblock %}
+
+{% block content %}
+
+<section class="form-section">
+    <h2>{% if editing %}Edit Vehicle #{{ vehicle.pk }}{% else %}Add Vehicle{% endif %}</h2>
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {% include '_form_fields.html' %}
+
+        <div class="form-buttons">
+            <button type="submit">{% if editing %}Save Changes{% else %}Add Vehicle{% endif %}</button>
+            <a class="button-reset" href="{% url 'vehicle_list' %}">Cancel</a>
+        </div>
+    </form>
+</section>
+
+{% endblock %}

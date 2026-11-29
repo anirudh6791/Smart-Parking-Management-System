@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if editing %}Edit Feedback{% else %}Add Feedback{% endif %} - Smart Parking{% endblock %}
+{% block subtitle %}{% if editing %}Edit Your Feedback{% else %}Submit Booking Feedback{% endif %}{% endblock %}
+
+{% block content %}
+
+<section class="form-section">
+    <h2>{% if editing %}Edit Feedback #{{ feedback.pk }}{% else %}Add Feedback{% endif %}</h2>
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {% include '_form_fields.html' %}
+
+        <div class="form-buttons">
+            <button type="submit">{% if editing %}Save Changes{% else %}Submit Feedback{% endif %}</button>
+            <a class="button-reset" href="{% url 'feedback_list' %}">Cancel</a>
+        </div>
+    </form>
+</section>
+
+{% endblock %}

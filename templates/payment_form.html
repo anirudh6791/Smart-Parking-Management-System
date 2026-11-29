@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if editing %}Edit Payment{% else %}Add Payment{% endif %} - Smart Parking{% endblock %}
+{% block subtitle %}{% if editing %}Edit Payment #{{ payment.pk }}{% else %}Record a New Payment{% endif %}{% endblock %}
+
+{% block content %}
+
+<section class="form-section">
+    <h2>{% if editing %}Edit Payment #{{ payment.pk }}{% else %}Add Payment{% endif %}</h2>
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {% include '_form_fields.html' %}
+
+        <div class="form-buttons">
+            <button type="submit">{% if editing %}Save Changes{% else %}Add Payment{% endif %}</button>
+            <a class="button-reset" href="{% url 'payment_list' %}">Cancel</a>
+        </div>
+    </form>
+</section>
+
+{% endblock %}

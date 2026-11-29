@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Parking Features - Smart Parking{% endblock %}
+{% block subtitle %}Manage Parking Features{% endblock %}
+
+{% block content %}
+
+<section>
+    <h2>Parking Features</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Feature Name</th>
+                <th>Description</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for f in features %}
+            <tr>
+                <td>{{ f.id }}</td>
+                <td>{{ f.feature_name }}</td>
+                <td>{{ f.description|default:"-" }}</td>
+                <td>
+                    <a class="action edit" href="{% url 'feature_edit' f.pk %}">Edit</a>
+                    <a class="action delete" href="{% url 'feature_delete' f.pk %}">Delete</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4">No parking features added yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a class="button" href="{% url 'feature_create' %}">+ Add Feature</a>
+</section>
+
+{% endblock %}

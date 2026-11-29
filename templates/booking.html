@@ -1,0 +1,319 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if editing %}Edit Booking{% else %}Book Parking{% endif %} - Smart Parking{% endblock %}
+{% block subtitle %}{% if editing %}Edit Your Booking{% else %}Book Your Parking Slot{% endif %}{% endblock %}
+
+{% block content %}
+
+<section class="form-section">
+    <h2>{% if editing %}Edit Booking #{{ booking.pk }}{% else %}Parking Booking Form{% endif %}</h2>
+    <p>{% if editing %}Change the details below and save.{% else %}Fill in the details below to reserve your parking slot.{% endif %}</p>
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+
+        {% include '_form_fields.html' %}
+
+        <div class="form-buttons">
+            <button type="submit">{% if editing %}Save Changes{% else %}Book Parking{% endif %}</button>
+            {% if editing %}
+                <a class="button-reset" href="{% url 'booking_list' %}">Cancel</a>
+            {% else %}
+                <a class="button-reset" href="{% url 'booking' %}">Clear Form</a>
+            {% endif %}
+        </div>
+    </form>
+</section>
+
+<aside>
+    <h3>Before Booking</h3>
+    <ul>
+        <li>Check slot availability.</li>
+        <li>Enter correct vehicle details.</li>
+        <li>Select the correct date and time.</li>
+        <li>Choose the appropriate vehicle type.</li>
+    </ul>
+</aside>
+
+{{ available_slots_data|json_script:"available-slots-data" }}
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.querySelector("form");
+
+    // DISPLAY ERROR MESSAGE
+    function showError(field, message) {
+        let error = document.querySelector(
+            '[data-field="' + field + '"] .live-error'
+        );
+
+        if (error) {
+            error.textContent = message;
+        }
+    }
+
+    // NAME VALIDATION
+    const name = document.querySelector('[name="name"]');
+
+    function checkName() {
+        if (!name) return true;
+
+        if (name.value.trim() === "") {
+            showError("name", "Please enter your name.");
+            return false;
+        }
+
+        if (!/^[A-Za-z ]+$/.test(name.value.trim())) {
+            showError("name", "Name should contain only letters and spaces.");
+            return false;
+        }
+
+        showError("name", "");
+        return true;
+    }
+
+    if (name) {
+        name.addEventListener("input", checkName);
+    }
+
+    // EMAIL VALIDATION
+    const email = document.querySelector('[name="email"]');
+
+    function checkEmail() {
+        if (!email) return true;
+
+        if (email.value.trim() === "") {
+            showError("email", "Please enter your email.");
+            return false;
+        }
+
+        if (!email.validity.valid) {
+            showError("email", "Enter a valid email address.");
+            return false;
+        }
+
+        showError("email", "");
+        return true;
+    }
+
+    if (email) {
+        email.addEventListener("input", checkEmail);
+    }
+
+    // MOBILE NUMBER VALIDATION
+    const phone = document.querySelector('[name="phone"]');
+
+    function checkPhone() {
+        if (!phone) return true;
+
+        if (!/^[0-9]{10}$/.test(phone.value)) {
+            showError("phone", "Enter exactly 10 digits.");
+            return false;
+        }
+
+        showError("phone", "");
+        return true;
+    }
+
+    if (phone) {
+        phone.addEventListener("input", checkPhone);
+    }
+
+    // VEHICLE NUMBER VALIDATION
+    const vehicle = document.querySelector('[name="vehicle_number"]');
+
+    function checkVehicle() {
+        if (!vehicle) return true;
+
+        vehicle.value = vehicle.value.toUpperCase();
+
+        let pattern = /^[A-Z]{2}[0-9]{2}[A-Z]{1,2}[0-9]{4}$/;
+
+        if (vehicle.value.trim() === "") {
+            showError("vehicle_number", "Please enter vehicle number.");
+            return false;
+        }
+
+        if (!pattern.test(vehicle.value.trim())) {
+            showError("vehicle_number",
+                "Enter a valid vehicle number (Example: KA01AB1234).");
+            return false;
+        }
+
+        showError("vehicle_number", "");
+        return true;
+    }
+
+    if (vehicle) {
+        vehicle.addEventListener("input", checkVehicle);
+    }
+
+    // DATE VALIDATION
+    const date = document.querySelector('[name="date"]');
+
+    function checkDate() {
+        if (!date) return true;
+
+        let today = new Date();
+        let year = today.getFullYear();
+        let month = String(today.getMonth() + 1).padStart(2, "0");
+        let day = String(today.getDate()).padStart(2, "0");
+        let todayDate = year + "-" + month + "-" + day;
+
+        if (date.value === "") {
+            showError("date", "Please select a parking date.");
+            return false;
+        }
+
+        if (date.value < todayDate) {
+            showError("date", "Parking date cannot be in the past.");
+            return false;
+        }
+
+        showError("date", "");
+        return true;
+    }
+
+    if (date) {
+        date.addEventListener("change", checkDate);
+    }
+
+    // VEHICLE TYPE AND PARKING SLOT VALIDATION
+    const slot = document.querySelector('[name="slot"]');
+
+    function checkSlot() {
+        if (!slot) return true;
+
+        let selectedType = document.querySelector(
+            '[name="vehicle_type"]:checked'
+        );
+
+        if (!slot.value) {
+            showError("slot", "Please select a parking slot.");
+            return false;
+        }
+
+        if (!selectedType) {
+            showError("vehicle_type", "Please select vehicle type.");
+            return false;
+        }
+
+        let slotText = slot.options[slot.selectedIndex].text.toLowerCase();
+
+        if (!slotText.includes(selectedType.value.toLowerCase())) {
+            showError("slot", "Please select the correct vehicle slot.");
+            return false;
+        }
+
+        showError("slot", "");
+        showError("vehicle_type", "");
+        return true;
+    }
+
+    if (slot) {
+        slot.addEventListener("change", checkSlot);
+
+        // FILTER SLOTS BY VEHICLE TYPE AND SHOW SELECTED SLOT FEATURES
+        const slotsDataEl = document.getElementById("available-slots-data");
+        if (slotsDataEl) {
+            const availableSlots = JSON.parse(slotsDataEl.textContent);
+            const featureBox = document.createElement("div");
+            featureBox.id = "selected-slot-features";
+            featureBox.style.marginTop = "8px";
+            featureBox.style.padding = "8px 12px";
+            featureBox.style.backgroundColor = "#e6f3fa";
+            featureBox.style.borderLeft = "4px solid #1f4e79";
+            featureBox.style.borderRadius = "4px";
+            featureBox.style.fontSize = "14px";
+            featureBox.style.color = "#1f4e79";
+            featureBox.style.display = "none";
+            slot.insertAdjacentElement("afterend", featureBox);
+
+            function updateSlotFeatures() {
+                if (!slot.value) {
+                    featureBox.textContent = "";
+                    featureBox.style.display = "none";
+                    return;
+                }
+                const found = availableSlots.find(function (item) {
+                    return String(item.id) === String(slot.value);
+                });
+                const featuresText = found ? found.features : "No special features";
+                featureBox.textContent =
+                    featuresText === "No special features"
+                        ? "No special features"
+                        : "Features: " + featuresText;
+                featureBox.style.display = "block";
+            }
+
+            function filterSlotsByVehicleType() {
+                const currentSlotId = slot.value;
+                const selectedType = document.querySelector('[name="vehicle_type"]:checked');
+
+                slot.innerHTML = "";
+                const placeholder = document.createElement("option");
+                placeholder.value = "";
+                placeholder.textContent = "-- Select Slot --";
+                slot.appendChild(placeholder);
+
+                if (!selectedType) {
+                    slot.value = "";
+                    updateSlotFeatures();
+                    return;
+                }
+
+                let stillValid = false;
+                availableSlots.forEach(function (item) {
+                    if (item.vehicle_type === selectedType.value) {
+                        const opt = document.createElement("option");
+                        opt.value = item.id;
+                        opt.textContent = item.label;
+                        slot.appendChild(opt);
+                        if (item.id === currentSlotId) {
+                            stillValid = true;
+                        }
+                    }
+                });
+
+                slot.value = stillValid ? currentSlotId : "";
+                updateSlotFeatures();
+            }
+
+            filterSlotsByVehicleType();
+            slot.addEventListener("change", updateSlotFeatures);
+            document.querySelectorAll('[name="vehicle_type"]').forEach(function (radio) {
+                radio.addEventListener("change", filterSlotsByVehicleType);
+            });
+        }
+    }
+
+    document.querySelectorAll('[name="vehicle_type"]').forEach(function (radio) {
+        radio.addEventListener("change", checkSlot);
+    });
+
+    // CHECK ALL VALIDATIONS BEFORE SUBMITTING
+    form.addEventListener("submit", function (event) {
+
+        let valid = true;
+
+        if (!checkName()) valid = false;
+        if (!checkEmail()) valid = false;
+        if (!checkPhone()) valid = false;
+        if (!checkVehicle()) valid = false;
+        if (!checkDate()) valid = false;
+        if (!checkSlot()) valid = false;
+
+        if (!valid) {
+            event.preventDefault();
+            alert("Please correct the errors before booking.");
+        }
+    });
+
+});
+</script>
+
+
+
+{% endblock %}

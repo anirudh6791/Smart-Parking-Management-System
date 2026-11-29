@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}Payments - Smart Parking{% endblock %}
+{% block subtitle %}Manage Payments{% endblock %}
+
+{% block content %}
+
+<section>
+    <h2>{% if user.is_staff %}All Payments{% else %}My Payments{% endif %}</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Booking</th>
+                <th>Slot</th>
+                <th>Amount</th>
+                <th>Method</th>
+                <th>Status</th>
+                {% if user.is_staff %}
+                    <th>Actions</th>
+                {% endif %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in payments %}
+            <tr>
+                <td>{{ p.id }}</td>
+                <td>#{{ p.booking.id }} - {{ p.booking.name }}</td>
+                <td>{{ p.booking.slot.slot_id }}</td>
+                <td>₹{{ p.amount }}</td>
+                <td>{{ p.get_payment_method_display }}</td>
+                <td>
+                    {% if p.is_paid %}
+                        <span class="available">Paid</span>
+                    {% else %}
+                        <span class="occupied">Pending</span>
+                    {% endif %}
+                </td>
+                {% if user.is_staff %}
+                    <td>
+                        <a class="action edit" href="{% url 'payment_edit' p.pk %}">Edit</a>
+                        <a class="action delete" href="{% url 'payment_delete' p.pk %}">Delete</a>
+                    </td>
+                {% endif %}
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="{% if user.is_staff %}7{% else %}6{% endif %}">No payments found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% if user.is_staff %}
+        <a class="button" href="{% url 'payment_create' %}">+ Add Payment</a>
+    {% endif %}
+</section>
+
+{% endblock %}

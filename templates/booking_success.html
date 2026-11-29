@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Booking Confirmed - Smart Parking{% endblock %}
+{% block subtitle %}Booking Confirmation{% endblock %}
+
+{% block content %}
+
+<section class="form-section">
+    <h2>Booking Successful!</h2>
+
+    <div id="result">
+        <strong>Name:</strong> {{ booking.name }}<br>
+        <strong>Vehicle:</strong> {{ booking.vehicle_number }} ({{ booking.get_vehicle_type_display }})<br>
+        <strong>Parking Slot:</strong> {{ booking.slot.slot_id }} - {{ booking.slot.floor }}<br>
+        <strong>Date &amp; Time:</strong> {{ booking.date }} at {{ booking.time }}<br>
+        <strong>Duration:</strong> {{ booking.duration }} hour(s)<br>
+        <strong>Total Amount:</strong> ₹{{ booking.total_amount }}
+    </div>
+
+    <a class="button" href="{% url 'booking_list' %}">All Bookings</a>
+    <a class="button" href="{% url 'booking_edit' booking.pk %}">Edit</a>
+    <a class="button" href="{% url 'parking' %}">View Parking Slots</a>
+    <a class="button" href="{% url 'booking_list' %}">All Bookings</a>
+</section>
+
+{% endblock %}

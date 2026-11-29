@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit Booking - Smart Parking{% endblock %}
+{% block subtitle %}Edit Booking #{{ booking.id }}{% endblock %}
+
+{% block content %}
+
+<section class="form-section">
+    <h2>Edit Booking</h2>
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {% include '_form_fields.html' %}
+
+        <div class="form-buttons">
+            <button type="submit">Save Changes</button>
+            <a class="button-reset" href="{% url 'booking_list' %}">Cancel</a>
+        </div>
+    </form>
+</section>
+
+{% endblock %}

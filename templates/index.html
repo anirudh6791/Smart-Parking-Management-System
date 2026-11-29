@@ -1,0 +1,170 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Smart Parking{% endblock %}
+{% block subtitle %}Parking Management Dashboard{% endblock %}
+
+{% block content %}
+
+<h2>Admin Dashboard</h2>
+
+<div class="dashboard">
+
+    <div class="dashboard-card">
+        <h3>Total Slots</h3>
+        <h2>{{ total_slots }}</h2>
+    </div>
+
+    <div class="dashboard-card">
+        <h3>Available Slots</h3>
+        <h2>{{ available_slots }}</h2>
+    </div>
+
+    <div class="dashboard-card">
+        <h3>Occupied Slots</h3>
+        <h2>{{ occupied_slots }}</h2>
+    </div>
+
+    <div class="dashboard-card">
+        <h3>Total Bookings</h3>
+        <h2>{{ total_bookings }}</h2>
+    </div>
+
+    <div class="dashboard-card">
+        <h3>Total Revenue</h3>
+        <h2>₹{{ total_revenue }}</h2>
+    </div>
+
+</div>
+
+<section>
+    <h2>Date-wise Booking &amp; Revenue Report</h2>
+    <p>Showing report for: <strong>{{ period_label }}</strong></p>
+
+    <form method="get">
+        <label for="period-select">Select Period:</label>
+        <select name="period" id="period-select">
+            <option value="today" {% if period == "today" %}selected{% endif %}>Today</option>
+            <option value="date" {% if period == "date" %}selected{% endif %}>Particular Date</option>
+            <option value="week" {% if period == "week" %}selected{% endif %}>This Week</option>
+            <option value="month" {% if period == "month" %}selected{% endif %}>This Month</option>
+            <option value="custom" {% if period == "custom" %}selected{% endif %}>Custom Date Range</option>
+        </select>
+
+        <div id="particular-date-box">
+            <label for="report-date">Select Date:</label>
+            <input type="date" name="date" id="report-date" value="{{ selected_date }}">
+        </div>
+
+        <div id="custom-range-box">
+            <label for="report-start-date">Start Date:</label>
+            <input type="date" name="start_date" id="report-start-date" value="{{ start_date }}">
+
+            <label for="report-end-date">End Date:</label>
+            <input type="date" name="end_date" id="report-end-date" value="{{ end_date }}">
+        </div>
+
+        <div class="form-buttons">
+            <button type="submit">View Report</button>
+        </div>
+    </form>
+
+    <div class="dashboard">
+        <div class="dashboard-card">
+            <h3>Period Bookings</h3>
+            <h2>{{ period_bookings_count }}</h2>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Period Revenue</h3>
+            <h2>₹{{ period_revenue }}</h2>
+        </div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Vehicle</th>
+                <th>Slot</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Hours</th>
+                <th>Amount</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for b in report_bookings %}
+            <tr>
+                <td>{{ b.id }}</td>
+                <td>{{ b.name }}</td>
+                <td>{{ b.vehicle_number }}</td>
+                <td>{{ b.slot.slot_id }}</td>
+                <td>{{ b.date }}</td>
+                <td>{{ b.time|time:"H:i" }}</td>
+                <td>{{ b.duration }}</td>
+                <td>₹{{ b.total_amount }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="8">No bookings found for this period.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+
+<section>
+    <h2>Recent Bookings</h2>
+
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Vehicle</th>
+            <th>Slot</th>
+            <th>Amount</th>
+        </tr>
+
+        {% for b in recent_bookings %}
+        <tr>
+            <td>{{ b.name }}</td>
+            <td>{{ b.vehicle_number }}</td>
+            <td>{{ b.slot.slot_id }}</td>
+            <td>₹{{ b.total_amount }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">No bookings available.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</section>
+
+<a class="button" href="{% url 'booking' %}">
+    Make New Booking
+</a>
+
+<a class="button" href="{% url 'booking_list' %}">
+    Manage Bookings
+</a>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const periodSelect = document.getElementById("period-select");
+    const dateBox = document.getElementById("particular-date-box");
+    const customBox = document.getElementById("custom-range-box");
+
+    function toggleDateInputs() {
+        const value = periodSelect.value;
+        dateBox.style.display = (value === "date") ? "block" : "none";
+        customBox.style.display = (value === "custom") ? "block" : "none";
+    }
+
+    toggleDateInputs();
+    periodSelect.addEventListener("change", toggleDateInputs);
+});
+</script>
+
+{% endblock %}
+
