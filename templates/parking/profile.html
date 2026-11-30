@@ -1,0 +1,47 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Profile - Smart Parking{% endblock %}
+{% block subtitle %}Manage Your Profile{% endblock %}
+
+{% block content %}
+
+<section>
+    <h2>My Profile</h2>
+
+    <p>View and manage your profile picture.</p>
+
+    {% if user_profile.profile_image %}
+        <figure>
+            <img src="{{ user_profile.profile_image.url }}"
+                 alt="Profile Picture"
+                 style="width: 150px; height: 150px; object-fit: cover; border-radius: 50%;">
+            <figcaption>Current Profile Picture</figcaption>
+        </figure>
+    {% else %}
+        <p>No profile picture uploaded yet.</p>
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <p>
+            {{ form.profile_image.label_tag }}
+            {{ form.profile_image }}
+        </p>
+
+        <button type="submit">Upload / Update Picture</button>
+    </form>
+
+    {% if user_profile.profile_image %}
+        <form method="POST">
+            {% csrf_token %}
+            <button type="submit" name="remove_image">
+                Remove Profile Picture
+            </button>
+        </form>
+    {% endif %}
+
+</section>
+
+{% endblock %}

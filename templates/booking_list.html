@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}All Bookings - Smart Parking{% endblock %}
+{% block subtitle %}Manage Bookings{% endblock %}
+
+{% block content %}
+
+<section>
+    <h2>All Bookings</h2>
+
+    <form method="get" class="search-form">
+        <input type="text" name="q" value="{{ q }}" placeholder="Search by name, vehicle or phone">
+        <button type="submit">Search</button>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Vehicle</th>
+                <th>Slot</th>
+                <th>Date &amp; Time</th>
+                <th>Hours</th>
+                <th>Amount</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for b in bookings %}
+            <tr>
+                <td>{{ b.id }}</td>
+                <td>{{ b.name }}</td>
+                <td>{{ b.vehicle_number }}</td>
+                <td>{{ b.slot.slot_id }}</td>
+                <td>{{ b.date }} {{ b.time|time:"H:i" }}</td>
+                <td>{{ b.duration }}</td>
+                <td>₹{{ b.total_amount }}</td>
+                <td>
+                    <a class="action edit" href="{% url 'booking_edit' b.pk %}">Edit</a>
+                    <a class="action delete" href="{% url 'booking_delete' b.pk %}">Delete</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="8">No bookings found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a class="button" href="{% url 'booking' %}">+ New Booking</a>
+</section>
+
+{% endblock %}

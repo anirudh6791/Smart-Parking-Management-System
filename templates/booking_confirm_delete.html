@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Booking - Smart Parking{% endblock %}
+{% block subtitle %}Delete Booking{% endblock %}
+
+{% block content %}
+
+<section class="form-section">
+    <h2>Delete this booking?</h2>
+
+    <div id="result">
+        <strong>Name:</strong> {{ booking.name }}<br>
+        <strong>Vehicle:</strong> {{ booking.vehicle_number }}<br>
+        <strong>Slot:</strong> {{ booking.slot.slot_id }}<br>
+        <strong>Date:</strong> {{ booking.date }} at {{ booking.time|time:"H:i" }}
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-buttons">
+            <button type="submit" class="danger">Yes, Delete</button>
+            <a class="button-reset" href="{% url 'booking_list' %}">Cancel</a>
+        </div>
+    </form>
+</section>
+
+{% endblock %}

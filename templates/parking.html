@@ -1,0 +1,173 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Parking Slots - Smart Parking{% endblock %}
+{% block subtitle %}Parking Slot Availability{% endblock %}
+
+{% block content %}
+
+<section>
+    <h2>Vehicle Preference</h2>
+
+    <p>Select your preferred vehicle type.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label for="vehicle_type">Select Vehicle:</label>
+
+        <select name="vehicle_type" id="vehicle_type" required>
+            <option value="">-- Select Vehicle --</option>
+
+            <option value="car"
+                {% if preferred_type == "car" %}selected{% endif %}>
+                Car
+            </option>
+
+            <option value="bike"
+                {% if preferred_type == "bike" %}selected{% endif %}>
+                Bike
+            </option>
+        </select>
+
+        <button type="submit">Save Preference</button>
+    </form>
+
+    {% if preferred_type %}
+        <p>
+            Your saved preference is:
+            <strong>{{ preferred_type|title }}</strong>
+        </p>
+    {% else %}
+        <p>No vehicle preference saved yet.</p>
+    {% endif %}
+</section>
+
+
+<section>
+    <h2>Available Parking Slots</h2>
+
+    <p>The table below shows the current parking slot status.</p>
+
+    <button type="button" id="check-availability-btn">Check Availability</button>
+    <p id="availability-result"></p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Slot ID</th>
+                <th>Floor</th>
+                <th>Vehicle Type</th>
+                <th>Status</th>
+                <th>Hourly Rate</th>
+                <th>Features</th>
+                {% if user.is_staff %}
+                    <th>Actions</th>
+                {% endif %}
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for slot in slots %}
+            <tr>
+                <td>{{ slot.slot_id }}</td>
+                <td>{{ slot.floor }}</td>
+                <td>{{ slot.get_vehicle_type_display }}</td>
+
+                {% if slot.is_available %}
+                    <td class="available">Available</td>
+                {% else %}
+                    <td class="occupied">Occupied</td>
+                {% endif %}
+
+                <td>₹{{ slot.hourly_rate }}</td>
+                <td>
+                    {% for f in slot.features.all %}
+                        {{ f.feature_name }}{% if not forloop.last %}, {% endif %}
+                    {% empty %}
+                        None
+                    {% endfor %}
+                </td>
+                {% if user.is_staff %}
+                    <td>
+                        <a class="action edit" href="{% url 'slot_edit' slot.pk %}">Edit</a>
+                    </td>
+                {% endif %}
+            </tr>
+
+            {% empty %}
+            <tr>
+                <td colspan="{% if user.is_staff %}7{% else %}6{% endif %}">No slots found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% if user.is_staff %}
+        <a class="button" href="{% url 'slot_create' %}">+ Add Slot</a>
+    {% endif %}
+</section>
+
+
+<section class="parking-info">
+    <h2>Parking Information</h2>
+
+    <figure>
+        <img src="https://images.unsplash.com/photo-1506521781263-d8422e82f27a"
+             alt="Cars parked in a parking area">
+
+        <figcaption>
+            Smart parking area with organized parking spaces.
+        </figcaption>
+    </figure>
+
+    <p>
+        Our parking facility provides dedicated spaces for cars and bikes.
+        Users can check the slot status before making a booking.
+    </p>
+</section>
+
+
+<section>
+    <h2>Parking Rules</h2>
+
+    <ol>
+        <li>Park only in the assigned slot.</li>
+        <li>Follow the parking instructions.</li>
+        <li>Do not block other vehicles.</li>
+        <li>Keep your parking ticket safely.</li>
+        <li>Follow the specified parking time.</li>
+    </ol>
+</section>
+
+
+<aside>
+    <h3>Need a Parking Slot?</h3>
+
+    <p>You can reserve an available slot through our online booking page.</p>
+
+    <a href="{% url 'booking' %}" class="button">Go to Booking</a>
+</aside>
+
+<script>
+document.getElementById("check-availability-btn").addEventListener("click", function () {
+    const resultBox = document.getElementById("availability-result");
+    resultBox.textContent = "Checking availability...";
+
+    fetch("{% url 'check_availability' %}")
+        .then(function (response) {
+            return response.json();
+        })
+        .then(function (data) {
+            resultBox.innerHTML =
+                "Available Slots: <strong class='available'>" + data.available_slots + "</strong> | " +
+                "Occupied Slots: <strong class='occupied'>" + data.occupied_slots + "</strong> " +
+                "(Total: " + data.total_slots + ")";
+        })
+        .catch(function () {
+            resultBox.textContent = "Could not load availability. Please try again.";
+        });
+});
+</script>
+
+{% endblock %}

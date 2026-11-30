@@ -1,0 +1,77 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Smart Parking Management System{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <header>
+        <h1>Smart Parking Management System</h1>
+        <p>{% block subtitle %}Smart and easy parking management{% endblock %}</p>
+    </header>
+
+    <nav>
+        {% if user.is_authenticated %}
+
+            {% if user.is_staff %}
+                <a href="{% url 'home' %}">Dashboard</a>
+                <a href="{% url 'feature_list' %}">Parking Features</a>
+            {% endif %}
+
+            <a href="{% url 'parking' %}">Parking Slots</a>
+            <a href="{% url 'booking' %}">Book Parking</a>
+            <a href="{% url 'booking_list' %}">
+                {% if user.is_staff %}All Bookings{% else %}My Bookings{% endif %}
+            </a>
+            <a href="{% url 'vehicle_list' %}">
+                {% if user.is_staff %}All Vehicles{% else %}My Vehicles{% endif %}
+            </a>
+            <a href="{% url 'payment_list' %}">
+                {% if user.is_staff %}All Payments{% else %}My Payments{% endif %}
+            </a>
+            <a href="{% url 'feedback_list' %}">
+                {% if user.is_staff %}All Feedback{% else %}My Feedback{% endif %}
+            </a>
+            <a href="{% url 'documents' %}">My Documents</a>
+            <a href="{% url 'profile' %}">My Profile</a>
+
+            <form method="POST" action="{% url 'logout' %}" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit">Logout</button>
+            </form>
+
+        {% else %}
+
+            <a href="{% url 'parking' %}">Parking Slots</a>
+            <a href="{% url 'signup' %}">Signup</a>
+            <a href="{% url 'login' %}">Login</a>
+
+        {% endif %}
+    </nav>
+
+    <main>
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message {{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Smart Parking Management System</p>
+        <p>College Project - Web Technology</p>
+    </footer>
+
+    <script src="{% static 'js/script.js' %}"></script>
+
+</body>
+</html>

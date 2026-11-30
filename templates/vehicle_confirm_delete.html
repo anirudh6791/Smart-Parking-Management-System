@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Vehicle - Smart Parking{% endblock %}
+{% block subtitle %}Delete Vehicle{% endblock %}
+
+{% block content %}
+
+<section class="form-section">
+    <h2>Delete this vehicle?</h2>
+
+    <div id="result">
+        <strong>Vehicle Number:</strong> {{ vehicle.vehicle_number }}<br>
+        <strong>Vehicle Type:</strong> {{ vehicle.get_vehicle_type_display }}
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-buttons">
+            <button type="submit" class="danger">Yes, Delete</button>
+            <a class="button-reset" href="{% url 'vehicle_list' %}">Cancel</a>
+        </div>
+    </form>
+</section>
+
+{% endblock %}

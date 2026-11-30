@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}Feedback - Smart Parking{% endblock %}
+{% block subtitle %}Booking Feedback{% endblock %}
+
+{% block content %}
+
+<section>
+    <h2>{% if user.is_staff %}All Feedback{% else %}My Feedback{% endif %}</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                {% if user.is_staff %}
+                    <th>User</th>
+                {% endif %}
+                <th>Booking</th>
+                <th>Slot &amp; Date</th>
+                <th>Rating</th>
+                <th>Comments</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for f in feedbacks %}
+            <tr>
+                <td>{{ f.id }}</td>
+                {% if user.is_staff %}
+                    <td>{{ f.user.username }}</td>
+                {% endif %}
+                <td>#{{ f.booking.id }} - {{ f.booking.name }} ({{ f.booking.vehicle_number }})</td>
+                <td>{{ f.booking.slot.slot_id }} on {{ f.booking.date }}</td>
+                <td>{{ f.rating }} / 5</td>
+                <td>{{ f.comments|default:"-" }}</td>
+                <td>
+                    <a class="action edit" href="{% url 'feedback_edit' f.pk %}">Edit</a>
+                    <a class="action delete" href="{% url 'feedback_delete' f.pk %}">Delete</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="{% if user.is_staff %}7{% else %}6{% endif %}">No feedback found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a class="button" href="{% url 'feedback_create' %}">+ Add Feedback</a>
+</section>
+
+{% endblock %}

@@ -1,0 +1,37 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Documents - Smart Parking{% endblock %}
+
+{% block content %}
+
+<h2>Upload Documents</h2>
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">Upload Document</button>
+</form>
+
+<hr>
+
+<h2>Uploaded Documents</h2>
+
+{% for document in documents %}
+    <div>
+        <h3>{{ document.title }}</h3>
+
+        <p>Uploaded on: {{ document.uploaded_at }}</p>
+
+        <a href="{% url 'document_download' document.pk %}">
+            Download
+        </a>
+    </div>
+    <hr>
+{% empty %}
+    <p>No documents uploaded yet.</p>
+{% endfor %}
+
+{% endblock %}

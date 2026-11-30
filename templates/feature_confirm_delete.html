@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Feature - Smart Parking{% endblock %}
+{% block subtitle %}Delete Parking Feature{% endblock %}
+
+{% block content %}
+
+<section class="form-section">
+    <h2>Delete this feature?</h2>
+
+    <div id="result">
+        <strong>Feature Name:</strong> {{ feature.feature_name }}<br>
+        <strong>Description:</strong> {{ feature.description|default:"-" }}
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-buttons">
+            <button type="submit" class="danger">Yes, Delete</button>
+            <a class="button-reset" href="{% url 'feature_list' %}">Cancel</a>
+        </div>
+    </form>
+</section>
+
+{% endblock %}

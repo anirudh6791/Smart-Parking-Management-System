@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}Vehicles - Smart Parking{% endblock %}
+{% block subtitle %}Manage Vehicles{% endblock %}
+
+{% block content %}
+
+<section>
+    <h2>{% if user.is_staff %}All Vehicles{% else %}My Vehicles{% endif %}</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                {% if user.is_staff %}
+                    <th>Owner</th>
+                {% endif %}
+                <th>Vehicle Number</th>
+                <th>Vehicle Type</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for v in vehicles %}
+            <tr>
+                <td>{{ v.id }}</td>
+                {% if user.is_staff %}
+                    <td>{{ v.user.username }}</td>
+                {% endif %}
+                <td>{{ v.vehicle_number }}</td>
+                <td>{{ v.get_vehicle_type_display }}</td>
+                <td>
+                    <a class="action edit" href="{% url 'vehicle_edit' v.pk %}">Edit</a>
+                    <a class="action delete" href="{% url 'vehicle_delete' v.pk %}">Delete</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="{% if user.is_staff %}5{% else %}4{% endif %}">No vehicles found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a class="button" href="{% url 'vehicle_create' %}">+ Add Vehicle</a>
+</section>
+
+{% endblock %}

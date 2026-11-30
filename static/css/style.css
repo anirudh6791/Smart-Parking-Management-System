@@ -1,0 +1,462 @@
+/* GENERAL STYLING */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f2f6f9;
+    color: #222;
+    line-height: 1.6;
+}
+
+
+/* HEADER */
+
+header {
+    background-color: #1f4e79;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+header p {
+    margin: 5px 0 0;
+}
+
+
+/* NAVIGATION */
+
+nav {
+    background-color: #163a5c;
+    text-align: center;
+    padding: 15px;
+}
+
+nav a {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    margin: 5px 12px;
+    padding: 8px 14px;
+    border-radius: 5px;
+}
+
+nav a:hover {
+    background-color: #4da3d9;
+}
+
+
+/* MAIN CONTENT */
+
+main {
+    width: 90%;
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+
+/* SECTIONS */
+
+section,
+article,
+aside {
+    background-color: white;
+    padding: 22px;
+    margin-bottom: 22px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+section h2,
+aside h2 {
+    color: #1f4e79;
+}
+
+
+/* HOME PAGE */
+
+.hero {
+    text-align: center;
+    padding: 45px 20px;
+}
+
+.hero h2 {
+    font-size: 32px;
+    margin-top: 0;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.features article {
+    margin-bottom: 0;
+}
+
+
+/* BUTTON */
+
+.button {
+    display: inline-block;
+    background-color: #1f4e79;
+    color: white;
+    padding: 12px 20px;
+    margin-top: 10px;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.button:hover {
+    background-color: #4da3d9;
+}
+
+
+/* TABLE */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th,
+td {
+    border: 1px solid #ccc;
+    padding: 12px;
+    text-align: center;
+}
+
+th {
+    background-color: #1f4e79;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+tr:hover {
+    background-color: #e6f3fa;
+}
+
+.available {
+    font-weight: bold;
+    color: green;
+}
+
+.occupied {
+    font-weight: bold;
+    color: red;
+}
+
+
+/* IMAGE */
+
+figure {
+    margin: 20px 0;
+    text-align: center;
+}
+
+figure img {
+    width: 100%;
+    max-width: 700px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+figcaption {
+    margin-top: 8px;
+    font-style: italic;
+}
+
+
+/* LISTS */
+
+ul,
+ol {
+    padding-left: 25px;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+
+/* FORM */
+
+.form-section {
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+form label {
+    font-weight: bold;
+    margin-top: 12px;
+    margin-bottom: 5px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #1f4e79;
+    outline: none;
+}
+
+
+/* RADIO BUTTONS */
+
+.radio-group {
+    display: flex;
+    gap: 25px;
+    margin: 5px 0;
+}
+
+.radio-group label {
+    font-weight: normal;
+}
+
+
+/* FORM BUTTONS */
+
+.form-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+button {
+    background-color: #1f4e79;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background-color: #4da3d9;
+}
+
+
+/* FOOTER */
+
+footer {
+    background-color: #163a5c;
+    color: white;
+    text-align: center;
+    padding: 18px;
+    margin-top: 30px;
+}
+
+footer p {
+    margin: 3px;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    nav a {
+        display: block;
+        margin: 5px;
+    }
+
+    main {
+        width: 95%;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    table {
+        font-size: 13px;
+    }
+
+    th,
+    td {
+        padding: 8px;
+    }
+
+    figure img {
+        height: 220px;
+    }
+
+    .form-buttons {
+        flex-direction: column;
+    }
+
+}
+
+/* DJANGO ADDITIONS */
+
+.message {
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+    background-color: #e6f3fa;
+    border: 1px solid #4da3d9;
+}
+
+.message.success {
+    background-color: #e7f6e7;
+    border-color: green;
+}
+
+.message.error {
+    background-color: #fdeaea;
+    border-color: red;
+}
+
+.field-error {
+    color: red;
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+.radio-group input[type="radio"] {
+    width: auto;
+}
+
+.button-reset {
+    display: inline-block;
+    background-color: #777;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.button-reset:hover {
+    background-color: #555;
+}
+
+#result {
+    margin: 15px 0;
+    padding: 15px;
+    background-color: #e7f6e7;
+    border: 1px solid green;
+    border-radius: 6px;
+    line-height: 1.9;
+}
+
+
+/* CRUD ADDITIONS */
+
+.search-form {
+    flex-direction: row;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.search-form input {
+    flex: 1;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.actions a {
+    margin: 0 4px;
+    color: #1f4e79;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.actions a:hover {
+    text-decoration: underline;
+}
+
+.actions a.danger {
+    color: red;
+}
+
+.btn-danger {
+    background-color: #c0392b;
+}
+
+.btn-danger:hover {
+    background-color: #e74c3c;
+}
+
+
+/* CRUD PAGES */
+
+.search-form {
+    flex-direction: row;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.action {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 4px;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.action.edit { background-color: #1f4e79; }
+.action.delete { background-color: #c0392b; }
+.action:hover { opacity: 0.85; }
+
+button.danger { background-color: #c0392b; }
+button.danger:hover { background-color: #962d22; }
+
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.dashboard-card {
+    background: #ffffff;
+    padding: 20px;
+    text-align: center;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+}
+
+.dashboard-card h2 {
+    color: #176b87;
+    font-size: 28px;
+}

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Payment - Smart Parking{% endblock %}
+{% block subtitle %}Delete Payment{% endblock %}
+
+{% block content %}
+
+<section class="form-section">
+    <h2>Delete this payment?</h2>
+
+    <div id="result">
+        <strong>Booking:</strong> #{{ payment.booking.id }} - {{ payment.booking.name }}<br>
+        <strong>Amount:</strong> ₹{{ payment.amount }}<br>
+        <strong>Method:</strong> {{ payment.get_payment_method_display }}<br>
+        <strong>Status:</strong> {% if payment.is_paid %}Paid{% else %}Pending{% endif %}
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-buttons">
+            <button type="submit" class="danger">Yes, Delete</button>
+            <a class="button-reset" href="{% url 'payment_list' %}">Cancel</a>
+        </div>
+    </form>
+</section>
+
+{% endblock %}
